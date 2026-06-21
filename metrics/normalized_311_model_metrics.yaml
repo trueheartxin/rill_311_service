@@ -1,0 +1,116 @@
+# Metrics view YAML
+# Reference documentation: https://docs.rilldata.com/reference/project-files/metrics-views
+# This file was generated using AI.
+
+version: 1
+type: metrics_view 
+
+display_name: Normalized 311 Model
+connector: duckdb
+model: normalized_311_model
+timeseries: start_event_date
+
+dimensions:
+  - name: status_type
+    display_name: Status Type
+    column: status_type
+  - name: ticket_id
+    display_name: Ticket Id
+    column: ticket_id
+  - name: category
+    display_name: Category
+    column: category
+  - name: city
+    display_name: City
+    column: city
+  - name: state
+    display_name: State
+    column: state
+  - name: start_event_date
+    display_name: Start Event Date
+    column: start_event_date
+  - name: end_event_date
+    display_name: End Event Date
+    column: end_event_date
+  - name: street_address
+    display_name: Street Address
+    column: street_address
+  - name: street
+    display_name: Street
+    column: street
+  - name: zipcode
+    display_name: Zipcode
+    column: zipcode
+  - name: description
+    display_name: Description
+    column: description
+  - name: description_details
+    display_name: Description Details
+    column: description_details
+  - name: activity
+    display_name: Activity
+    column: activity
+  - name: status
+    display_name: Status
+    column: status
+  - name: method
+    display_name: Method
+    column: method
+  - name: outcome
+    display_name: Outcome
+    column: outcome
+  - name: neighborhood
+    display_name: Neighborhood
+    column: neighborhood
+
+measures:
+  - name: total_tickets_measure
+    display_name: Total Tickets
+    expression: COUNT(ticket_id)
+    description: Total number of 311 tickets (rows with a ticket_id).
+    format_preset: humanize
+  - name: distinct_tickets_measure
+    display_name: Distinct Tickets
+    expression: COUNT(DISTINCT ticket_id)
+    description: Number of unique 311 tickets.
+    format_preset: humanize
+  - name: average_resolution_hours_measure
+    display_name: Average Resolution Time (Hours)
+    expression: AVG(date_diff_in_hours)
+    description: Average time between start and end events in hours.
+    format_preset: humanize
+  - name: min_resolution_hours_measure
+    display_name: Minimum Resolution Time (Hours)
+    expression: MIN(date_diff_in_hours)
+    description: Shortest observed time between start and end events in hours.
+    format_preset: humanize
+  - name: max_resolution_hours_measure
+    display_name: Maximum Resolution Time (Hours)
+    expression: MAX(date_diff_in_hours)
+    description: Longest observed time between start and end events in hours.
+    format_preset: humanize
+  - name: total_resolution_hours_measure
+    display_name: Total Resolution Time (Hours)
+    expression: SUM(date_diff_in_hours)
+    description: Sum of resolution durations across all tickets in hours.
+    format_preset: humanize
+  - name: distinct_categories_measure
+    display_name: Distinct Categories
+    expression: COUNT(DISTINCT category)
+    description: Number of unique request categories.
+    format_preset: humanize
+  - name: distinct_cities_measure
+    display_name: Distinct Cities
+    expression: COUNT(DISTINCT city)
+    description: Number of unique cities represented in the tickets.
+    format_preset: humanize
+  - name: distinct_neighborhoods_measure
+    display_name: Distinct Neighborhoods
+    expression: COUNT(DISTINCT neighborhood)
+    description: Number of unique neighborhoods represented in the tickets.
+    format_preset: humanize
+  - name: distinct_statuses_measure
+    display_name: Distinct Statuses
+    expression: COUNT(DISTINCT status)
+    description: Number of unique ticket statuses present.
+    format_preset: humanize

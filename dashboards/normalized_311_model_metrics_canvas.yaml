@@ -1,0 +1,110 @@
+type: canvas
+display_name: "311 Tickets — Overview"
+
+# Sensible defaults
+defaults:
+  time_range: P90D
+
+rows:
+  - height: 72px
+    items:
+      - width: 12
+        markdown:
+          content: |
+            # 311 Tickets — Overview
+            Key volume, resolution, and categorical breakdowns for the last 90 days.
+
+  # KPI grid across the top
+  - height: 200px
+    items:
+      - width: 12
+        kpi_grid:
+          metrics_view: normalized_311_model_metrics
+          measures:
+            - total_tickets_measure
+            - distinct_tickets_measure
+            - average_resolution_hours_measure
+            - distinct_categories_measure
+          comparison:
+            - percent_change
+            - previous
+          sparkline: right
+
+  # Timeseries + City breakdown
+  - height: 420px
+    items:
+      - width: 7
+        line_chart:
+          metrics_view: normalized_311_model_metrics
+          title: "Total Tickets over time"
+          color: primary
+          x:
+            field: start_event_date
+            type: temporal
+          y:
+            field: total_tickets_measure
+            type: quantitative
+            zeroBasedOrigin: true
+      - width: 5
+        bar_chart:
+          metrics_view: normalized_311_model_metrics
+          title: "Total Tickets by City"
+          color: hsl(210, 70%, 50%)
+          x:
+            field: city
+            type: nominal
+            limit: 20
+            sort: -y
+            labelAngle: 0
+          y:
+            field: total_tickets_measure
+            type: quantitative
+            zeroBasedOrigin: true
+
+  # Category + Status Type breakdown
+  - height: 420px
+    items:
+      - width: 7
+        bar_chart:
+          metrics_view: normalized_311_model_metrics
+          title: "Total Tickets by Category (Top 10)"
+          color: hsl(25, 85%, 55%)
+          x:
+            field: category
+            type: nominal
+            limit: 10
+            sort: -y
+            labelAngle: -20
+          y:
+            field: total_tickets_measure
+            type: quantitative
+            zeroBasedOrigin: true
+      - width: 5
+        donut_chart:
+          metrics_view: normalized_311_model_metrics
+          title: "Tickets by Status Type"
+          innerRadius: 55
+          color:
+            field: status_type
+            type: nominal
+            limit: 12
+            sort: -measure
+          measure:
+            field: total_tickets_measure
+            type: quantitative
+            showTotal: true
+
+  # Neighborhoods leaderboard/table
+  - height: 460px
+    items:
+      - width: 12
+        table:
+          metrics_view: normalized_311_model_metrics
+          title: "Top Neighborhoods by Total Tickets"
+          columns:
+            - neighborhood
+            - city
+            - total_tickets_measure
+          hide_totals_row: false
+          # Note: table doesn't support an explicit LIMIT; it will respect the UI's row limit.
+          # Sorting is handled by the UI; use the column header to sort by Total Tickets.
